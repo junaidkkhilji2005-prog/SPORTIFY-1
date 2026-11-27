@@ -1,14 +1,23 @@
 {
   "name": "sportify",
   "version": "1.0.0",
-  "description": "",
+  "description": "SPORTIFY - Full Stack Sports Management System",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
-  "keywords": [],
-  "author": "",
+  "engines": {
+    "node": "22.x"
+  },
+  "keywords": [
+    "sports",
+    "management",
+    "nodejs",
+    "express",
+    "mysql"
+  ],
+  "author": "Junaid Muhammad Ibrahim",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
