@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPORTIFY - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <h2 class="logo">SPORTIFY <span>Admin</span></h2>
+
+        <button id="logoutBtn" class="login-btn">
+            Logout
+        </button>
+
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-dashboard">
+
+        <div class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome to SPORTIFY Management System</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="dashboard-stats">
+
+            <!-- Total Users -->
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <!-- Total Sports -->
+            <div class="stat-card">
+                <h3>Total Sports</h3>
+                <h2 id="totalSports">0</h2>
+            </div>
+
+            <!-- Total Teams -->
+            <div class="stat-card">
+                <h3>Total Teams</h3>
+                <h2 id="totalTeams">0</h2>
+            </div>
+
+            <!-- Total Players -->
+            <div class="stat-card">
+                <h3>Total Players</h3>
+                <h2 id="totalPlayers">0</h2>
+            </div>
+
+            <!-- Total Matches -->
+            <div class="stat-card">
+                <h3>Total Matches</h3>
+                <h2 id="totalMatches">0</h2>
+            </div>
+
+        </div>
+
+        <!-- Management Modules -->
+        <div class="management-section">
+
+            <h2>Management Modules</h2>
+
+            <div class="management-grid">
+
+                <!-- Manage Sports -->
+                <a href="manage-sports.html" class="management-card">
+                    <div class="management-icon">🏆</div>
+                    <h3>Manage Sports</h3>
+                    <p>Add, edit and delete sports.</p>
+                </a>
+
+                <!-- Manage Teams -->
+                <a href="manage-teams.html" class="management-card">
+                    <div class="management-icon">🛡️</div>
+                    <h3>Manage Teams</h3>
+                    <p>Manage teams and coaches.</p>
+                </a>
+
+                <!-- Manage Players -->
+                <a href="manage-players.html" class="management-card">
+                    <div class="management-icon">👤</div>
+                    <h3>Manage Players</h3>
+                    <p>Manage player information.</p>
+                </a>
+
+                <!-- Manage Matches -->
+                <a href="manage-matches.html" class="management-card">
+                    <div class="management-icon">📅</div>
+                    <h3>Manage Matches</h3>
+                    <p>Schedule matches and update results.</p>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard Message -->
+        <p id="dashboardMessage" role="status"></p>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+    <script src="js/ui.js"></script>
+
+</body>
+</html>

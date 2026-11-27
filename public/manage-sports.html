@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPORTIFY - Manage Sports</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>SPORTIFY Admin</h2>
+        <a href="admin.html">Dashboard</a>
+        <button id="logoutBtn">Logout</button>
+    </nav>
+
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <h1>Manage Sports</h1>
+            <p>Add, edit and delete sports.</p>
+
+            <form id="sportForm">
+
+                <input
+                    type="text"
+                    id="sportName"
+                    placeholder="Enter Sport Name"
+                    required
+                >
+
+                <textarea
+                    id="sportDescription"
+                    placeholder="Enter Sport Description"
+                    rows="4"
+                ></textarea>
+
+                <button type="submit" id="submitBtn">
+                    Add Sport
+                </button>
+
+                <button type="button" id="cancelEditBtn" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="sportMessage"></p>
+
+            <h2>Sports List</h2>
+
+            <div id="sportsList">
+                Loading sports...
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="js/manage-sports.js"></script>
+
+</body>
+</html>

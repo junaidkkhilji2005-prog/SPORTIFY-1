@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPORTIFY - Manage Matches</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2 class="logo">SPORTIFY <span>Admin</span></h2>
+
+        <a href="admin.html" class="login-btn">
+            Dashboard
+        </a>
+    </nav>
+
+    <section class="admin-dashboard">
+
+        <div class="dashboard-header">
+            <h1>Manage Matches</h1>
+            <p>Schedule matches and manage results.</p>
+        </div>
+
+        <!-- Match Form -->
+        <div class="match-form-card">
+
+            <h2 id="formTitle">Schedule New Match</h2>
+
+            <form id="matchForm">
+
+                <input type="hidden" id="matchId">
+
+                <label for="sportId">Select Sport</label>
+                <select id="sportId" required>
+                    <option value="">Select Sport</option>
+                </select>
+
+                <label for="team1Id">First Team</label>
+                <select id="team1Id" required>
+                    <option value="">Select First Team</option>
+                </select>
+
+                <label for="team2Id">Second Team</label>
+                <select id="team2Id" required>
+                    <option value="">Select Second Team</option>
+                </select>
+
+                <label for="matchDate">Match Date</label>
+                <input type="date" id="matchDate" required>
+
+                <label for="matchTime">Match Time</label>
+                <input type="time" id="matchTime" required>
+
+                <label for="venue">Match Venue</label>
+                <input
+                    type="text"
+                    id="venue"
+                    placeholder="Enter match venue"
+                    maxlength="200"
+                    required
+                >
+
+                <label for="status">Match Status</label>
+                <select id="status">
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+                <label for="result">Match Result</label>
+                <input
+                    type="text"
+                    id="result"
+                    placeholder="Enter result (optional)"
+                    maxlength="255"
+                >
+
+                <button type="submit" id="submitBtn">
+                    Schedule Match
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelEditBtn"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="matchMessage" role="status"></p>
+
+        </div>
+
+        <!-- Matches List -->
+        <div class="matches-section">
+
+            <h2>All Matches</h2>
+
+            <div id="matchesContainer">
+                Loading matches...
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="js/manage-matches.js"></script>
+
+</body>
+</html>

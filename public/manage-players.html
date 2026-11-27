@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPORTIFY - Manage Players</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>SPORTIFY Admin</h2>
+        <a href="admin.html">Dashboard</a>
+        <button id="logoutBtn">Logout</button>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+
+            <h1>Manage Players</h1>
+            <p>Add, edit and delete players.</p>
+
+            <form id="playerForm">
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter Player Name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="age"
+                    placeholder="Enter Player Age"
+                    min="1"
+                    max="100"
+                    required
+                >
+
+                <select id="sportId" required>
+                    <option value="">Select Sport</option>
+                </select>
+
+                <select id="teamId">
+                    <option value="">Select Team (Optional)</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="position"
+                    placeholder="Enter Player Position"
+                >
+
+                <button type="submit" id="submitBtn">
+                    Add Player
+                </button>
+
+                <button type="button" id="cancelEditBtn" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="playerMessage"></p>
+
+            <h2>Players List</h2>
+
+            <div id="playersList">
+                Loading players...
+            </div>
+
+        </div>
+    </section>
+
+    <script src="js/manage-players.js"></script>
+
+</body>
+</html>

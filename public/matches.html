@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPORTIFY - Matches</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="SPORTIFY Logo">
+</a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sports.html">Sports</a></li>
+            <li><a href="teams.html">Teams</a></li>
+            <li><a href="players.html">Players</a></li>
+            <li><a href="matches.html">Matches</a></li>
+        </ul>
+
+        <a href="login.html" class="login-btn">Login</a>
+
+    </nav>
+
+    <!-- Matches Hero Section -->
+    <section class="matches-hero">
+
+        <span>SPORTIFY MATCH CENTER</span>
+
+        <h1>Every Match. Every Moment.</h1>
+
+        <p>
+            Explore upcoming matches, live schedules
+            and latest match results.
+        </p>
+
+    </section>
+
+    <!-- Matches Section -->
+    <section class="public-matches">
+
+        <div class="matches-heading">
+
+            <h2>Match Schedule</h2>
+
+            <p>Find your favorite sports and matches.</p>
+
+        </div>
+
+        <!-- Filters -->
+        <div class="match-filters">
+
+            <select id="sportFilter">
+                <option value="">All Sports</option>
+            </select>
+
+            <select id="statusFilter">
+
+                <option value="">All Matches</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+
+            </select>
+
+        </div>
+
+        <!-- Matches Cards -->
+        <div id="matchesContainer">
+            Loading matches...
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="matches-footer">
+
+        <h2>SPORTIFY</h2>
+
+        <p>Your Sports. Your Passion. Your Platform.</p>
+
+        <p>&copy; 2026 SPORTIFY. All Rights Reserved.</p>
+
+    </footer>
+
+    <script src="js/matches.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/ui.js"></script>
+
+</body>
+</html>

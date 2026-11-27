@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPORTIFY - Manage Teams</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>SPORTIFY Admin</h2>
+        <a href="admin.html">Dashboard</a>
+        <button id="logoutBtn">Logout</button>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+
+            <h1>Manage Teams</h1>
+            <p>Add, edit and delete teams.</p>
+
+            <form id="teamForm">
+
+                <input
+                    type="text"
+                    id="teamName"
+                    placeholder="Enter Team Name"
+                    required
+                >
+
+                <select id="sportId" required>
+                    <option value="">Select Sport</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="coachName"
+                    placeholder="Enter Coach Name"
+                >
+
+                <button type="submit" id="submitBtn">
+                    Add Team
+                </button>
+
+                <button type="button" id="cancelEditBtn" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="teamMessage"></p>
+
+            <h2>Teams List</h2>
+
+            <div id="teamsList">
+                Loading teams...
+            </div>
+
+        </div>
+    </section>
+
+    <script src="js/manage-teams.js"></script>
+
+</body>
+</html>
