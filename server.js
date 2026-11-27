@@ -1,18 +1,33 @@
-
 const express = require("express");
 const dotenv = require("dotenv");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const path = require("path");
 
 dotenv.config();
 
 const app = express();
+
+// Proxy Configuration
+if (process.env.VERCEL) {
+    app.set("trust proxy", 1);
+}
 
 // Security Middleware
 app.use(
     helmet({
         contentSecurityPolicy: false,
         strictTransportSecurity: false
+    })
+);
+
+// General Rate Limiter
+app.use(
+    rateLimit({
+        windowMs: 15 * 60 * 1000,
+        limit: 100,
+        standardHeaders: true,
+        legacyHeaders: false
     })
 );
 
@@ -42,16 +57,18 @@ const matchesRoutes = require("./routes/matches");
 const verifyToken = require("./middleware/authMiddleware");
 
 // Middleware
-app.use(helmet());
-app.use(rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 100 // limit each IP to 100 requests per windowMs
-}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Static Files
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
+
+// Home Page
+app.get("/", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "public", "index.html")
+    );
+});
 
 // Test API
 app.get("/api", (req, res) => {
@@ -68,18 +85,23 @@ app.use("/api/matches", matchesRoutes);
 
 // Protected Profile Route
 app.get("/api/profile", verifyToken, (req, res) => {
-
     res.json({
         message: "You are successfully authenticated!",
         user: req.user
     });
-
 });
 
-// Server Configuration
+// Local Server Configuration
 const PORT = process.env.PORT || 3000;
 
-// Start Server
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+// Start Server Locally
+if (require.main === module && !process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(
+            `Server running at http://localhost:${PORT}`
+        );
+    });
+}
+
+// Export Express App for Vercel
+module.exports = app;
