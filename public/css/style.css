@@ -2357,3 +2357,1216 @@ select:focus-visible {
         font-size: 12px;
     }
 }
+
+/* ==========================================
+   SPORTIFY — DEVELOPER PROFILE V2.0
+   Premium Emerald Edition
+========================================== */
+
+.admin-profile-page {
+    --primary: #00d084;
+    --primary-light: #7dffc4;
+    --background: #060e0b;
+    --surface: #101f18;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f0fff7;
+    --muted: #94b3a4;
+
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+}
+
+.admin-profile-page *,
+.admin-profile-page *::before,
+.admin-profile-page *::after {
+    box-sizing: border-box;
+}
+
+.admin-profile-page * {
+    font-family: 'Outfit', sans-serif;
+}
+
+.admin-profile-page i.fa-solid,
+.admin-profile-page i.fa-regular,
+.admin-profile-page i.fa-brands {
+    font-family: var(--fa-style-family, "Font Awesome 6 Free");
+}
+
+.admin-profile-page i.fa-brands {
+    font-family: "Font Awesome 6 Brands";
+}
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
+
+.admin-profile-page .navbar {
+    position: relative;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 8%;
+    background: #0a1711;
+    border-bottom: 1px solid rgba(0, 208, 132, 0.15);
+}
+
+.admin-profile-page .navbar h2 {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.admin-profile-page .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.admin-profile-page .nav-links a {
+    color: #c8ded2;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.admin-profile-page .nav-links a:hover {
+    background: rgba(0, 208, 132, 0.12);
+    color: var(--primary);
+}
+
+/* ==========================================
+   MAIN PAGE LAYOUT
+========================================== */
+
+.admin-profile-page .admin-profile-section {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 40px;
+    padding: 70px 24px 30px;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(0, 208, 132, 0.09),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(0, 208, 132, 0.07),
+            transparent 45%
+        ),
+        #060e0b;
+}
+
+/* Background Glow Effects */
+
+.profile-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(130px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    top: 5%;
+    left: -220px;
+    background: rgba(0, 208, 132, 0.15);
+}
+
+.glow-two {
+    bottom: 10%;
+    right: -220px;
+    background: rgba(0, 150, 95, 0.13);
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.profile-page-heading {
+    width: 100%;
+    text-align: center;
+    animation: sportifyFadeUp 0.7s ease both;
+}
+
+.profile-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 18px;
+    border: 1px solid rgba(0, 208, 132, 0.25);
+    border-radius: 30px;
+    background: rgba(0, 208, 132, 0.06);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.profile-page-heading h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 20px 0 12px;
+}
+
+.profile-page-heading h1 span {
+    background: linear-gradient(
+        90deg,
+        #00d084,
+        #a0ffd1
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.profile-page-heading p {
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   MAIN PROFILE CARD
+========================================== */
+
+.admin-profile-page .admin-profile-card {
+    width: 100%;
+    max-width: 1050px;
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        #14271e,
+        #0c1913 65%
+    );
+    border: 1px solid rgba(0, 208, 132, 0.18);
+    border-radius: 28px;
+    overflow: hidden;
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.45),
+        0 0 60px rgba(0, 208, 132, 0.035);
+
+    animation: sportifyFadeUp 0.8s ease both;
+}
+
+/* ==========================================
+   PROFILE COVER
+========================================== */
+
+.admin-profile-page .admin-profile-cover {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #032b1d,
+        #07563a,
+        #008a59,
+        #06452f
+    );
+
+    background-size: 250% 250%;
+    animation: sportifyGradient 14s ease infinite;
+}
+
+/* Remove previous cover text */
+
+.admin-profile-page .admin-profile-cover::before,
+.admin-profile-page .admin-profile-cover::after {
+    content: none;
+}
+
+/* Cover Grid */
+
+.profile-cover-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.06) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.06) 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+}
+
+/* Decorative Cover Shape */
+
+.profile-cover-grid::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 60px solid rgba(255, 255, 255, 0.035);
+    border-radius: 50%;
+    top: -200px;
+    right: -100px;
+}
+
+/* Cover Branding */
+
+.profile-cover-brand {
+    position: absolute;
+    top: 28px;
+    left: 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+.profile-cover-brand i {
+    color: #a0ffd1;
+}
+
+/* Cover Label */
+
+.profile-cover-label {
+    position: absolute;
+    top: 28px;
+    right: 35px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #d8ffeb;
+}
+
+.profile-cover-label span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7dffc4;
+    box-shadow: 0 0 10px #7dffc4;
+}
+
+/* Cover Main Text */
+
+.profile-cover-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    text-align: center;
+
+    font-size: clamp(22px, 4vw, 45px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: rgba(255, 255, 255, 0.28);
+}
+
+/* ==========================================
+   PROFILE CONTENT
+========================================== */
+
+.admin-profile-page .admin-profile-content {
+    position: relative;
+    padding: 0 45px 45px;
+    color: var(--text);
+    text-align: center;
+}
+
+/* ==========================================
+   PROFILE IMAGE
+========================================== */
+
+.profile-image-wrapper {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    margin: -80px auto 0;
+    z-index: 5;
+}
+
+.admin-profile-page .admin-profile-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 5px;
+
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    background: #10251b;
+
+    box-shadow:
+        0 0 0 8px rgba(0, 208, 132, 0.08),
+        0 0 35px rgba(0, 208, 132, 0.25),
+        0 10px 30px rgba(0, 0, 0, 0.4);
+
+    transition: 0.4s ease;
+}
+
+.admin-profile-page .admin-profile-image:hover {
+    transform: scale(1.04);
+    box-shadow:
+        0 0 0 8px rgba(0, 208, 132, 0.12),
+        0 0 45px rgba(0, 208, 132, 0.4);
+}
+
+/* Verified Icon */
+
+.profile-verified {
+    position: absolute;
+    right: 3px;
+    bottom: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+    border: 4px solid #10251b;
+    border-radius: 50%;
+
+    background: var(--primary);
+    color: #042e1d;
+    font-size: 14px;
+    box-shadow: 0 0 15px rgba(0, 208, 132, 0.3);
+}
+
+/* ==========================================
+   PROFILE IDENTITY
+========================================== */
+
+.profile-identity {
+    margin-top: 25px;
+}
+
+.admin-profile-page .profile-identity h1 {
+    color: #ffffff;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+}
+
+.admin-profile-page .admin-profile-role {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* Administrator Badge */
+
+.admin-profile-page .admin-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 22px;
+    border-radius: 50px;
+    background: rgba(0, 208, 132, 0.08);
+    border: 1px solid rgba(0, 208, 132, 0.3);
+
+    color: var(--primary-light);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.admin-profile-page .admin-profile-badge::before {
+    content: none;
+}
+
+/* ==========================================
+   PROFILE HIGHLIGHTS
+========================================== */
+
+.profile-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.profile-highlights > div {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 15px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(0, 208, 132, 0.055),
+        rgba(255, 255, 255, 0.015)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: 0.35s ease;
+}
+
+.profile-highlights > div:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 208, 132, 0.45);
+    background: rgba(0, 208, 132, 0.07);
+}
+
+.profile-highlights i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+
+    background: rgba(0, 208, 132, 0.1);
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.profile-highlights h3 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.profile-highlights p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   ABOUT ME SECTION
+========================================== */
+
+.admin-profile-page .admin-profile-about {
+    position: relative;
+    margin-top: 35px;
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 18px;
+    text-align: left;
+
+    transition: 0.3s ease;
+}
+
+.admin-profile-page .admin-profile-about:hover {
+    background: rgba(0, 208, 132, 0.035);
+    border-color: rgba(0, 208, 132, 0.25);
+    border-left-color: var(--primary);
+}
+
+/* Common Section Headings */
+
+.admin-profile-page .admin-profile-about h2,
+.profile-information h2,
+.profile-skills h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin: 0 0 18px;
+}
+
+.admin-profile-about h2 i,
+.profile-information h2 i,
+.profile-skills h2 i {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.admin-profile-page .admin-profile-about p {
+    color: #b5cbbf;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.admin-profile-page .admin-profile-about p + p {
+    margin-top: 12px;
+}
+
+/* ==========================================
+   PERSONAL INFORMATION
+========================================== */
+
+.profile-information {
+    margin-top: 38px;
+    text-align: left;
+}
+
+.admin-profile-page .admin-profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.admin-profile-page .profile-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+    min-height: 110px;
+
+    padding: 23px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.025);
+
+    transition: 0.35s ease;
+}
+
+.admin-profile-page .profile-detail-item::before {
+    content: none;
+}
+
+.admin-profile-page .profile-detail-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 208, 132, 0.4);
+    background: rgba(0, 208, 132, 0.04);
+}
+
+.profile-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+
+    background: rgba(0, 208, 132, 0.1);
+    border: 1px solid rgba(0, 208, 132, 0.12);
+
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.admin-profile-page .admin-profile-details h3 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin: 0 0 7px;
+}
+
+.admin-profile-page .admin-profile-details p {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #edf9f2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   TECHNOLOGIES & SKILLS
+========================================== */
+
+.profile-skills {
+    margin-top: 40px;
+    text-align: left;
+}
+
+.profile-skills h2 {
+    margin-bottom: 8px;
+}
+
+.profile-section-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Technology Grid */
+
+.profile-skill-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.profile-skill-list > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    min-height: 110px;
+    padding: 22px 10px;
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    color: #e4f4eb;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.35s ease;
+}
+
+.profile-skill-list i {
+    font-size: 30px;
+    transition: transform 0.35s ease;
+}
+
+.profile-skill-list > span:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 208, 132, 0.45);
+    background: rgba(0, 208, 132, 0.05);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(0, 208, 132, 0.04);
+}
+
+.profile-skill-list > span:hover i {
+    transform: scale(1.15);
+}
+
+/* ==========================================
+   DEVELOPER QUOTE
+========================================== */
+
+.profile-quote {
+    position: relative;
+    overflow: hidden;
+    margin-top: 40px;
+    padding: 35px 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(0, 208, 132, 0.08),
+        rgba(0, 208, 132, 0.015)
+    );
+
+    border: 1px solid rgba(0, 208, 132, 0.13);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.profile-quote > i {
+    color: var(--primary);
+    font-size: 32px;
+    opacity: 0.8;
+    margin-bottom: 17px;
+}
+
+.profile-quote p {
+    max-width: 600px;
+    margin: 0 auto 15px;
+
+    font-size: clamp(17px, 3vw, 23px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.7;
+    color: #e0f5e9;
+}
+
+.profile-quote span {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   SOCIAL BUTTONS
+========================================== */
+
+.admin-profile-page .admin-profile-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 35px;
+}
+
+.admin-profile-page .admin-profile-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    position: relative;
+    overflow: hidden;
+
+    min-height: 52px;
+    padding: 15px 27px;
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.35s ease;
+}
+
+/* GitHub Button */
+
+.admin-profile-page .profile-github-btn {
+    background: linear-gradient(
+        135deg,
+        #00d084,
+        #00ad6d
+    );
+
+    color: #042d1c;
+    border: 1px solid transparent;
+
+    box-shadow: 0 8px 25px rgba(0, 208, 132, 0.18);
+}
+
+.admin-profile-page .profile-github-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 208, 132, 0.3);
+}
+
+/* Home Button */
+
+.admin-profile-page .profile-home-btn {
+    background: rgba(255, 255, 255, 0.035);
+    color: #e6f5ed;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.admin-profile-page .profile-home-btn:hover {
+    transform: translateY(-4px);
+    background: rgba(0, 208, 132, 0.06);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Button Shine */
+
+.admin-profile-page .admin-profile-social a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.admin-profile-page .admin-profile-social a:hover::before {
+    left: 150%;
+}
+
+/* ==========================================
+   PROFILE CARD FOOTER
+========================================== */
+
+.profile-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 22px 35px;
+    background: rgba(0, 0, 0, 0.15);
+    border-top: 1px solid var(--border);
+}
+
+.profile-card-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.profile-card-footer i {
+    color: var(--primary);
+}
+
+.profile-card-footer .fa-heart {
+    color: #fb7185;
+}
+
+/* ==========================================
+   COPYRIGHT
+========================================== */
+
+.profile-copyright {
+    width: 100%;
+    text-align: center;
+    color: #829e90;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 0 10px;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.admin-profile-page a:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 5px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes sportifyFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sportifyGradient {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 850px) {
+
+    .admin-profile-page .admin-profile-section {
+        padding: 50px 20px 25px;
+        gap: 30px;
+    }
+
+    .admin-profile-page .admin-profile-content {
+        padding: 0 28px 35px;
+    }
+
+    .admin-profile-page .admin-profile-cover {
+        height: 210px;
+    }
+
+    .profile-cover-text {
+        letter-spacing: 3px;
+    }
+
+    .admin-profile-page .profile-detail-item {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .profile-detail-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .admin-profile-page .navbar {
+        padding: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .admin-profile-page .navbar h2 {
+        font-size: 23px;
+    }
+
+    .admin-profile-page .nav-links {
+        gap: 2px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .admin-profile-page .nav-links a {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .admin-profile-page .admin-profile-section {
+        padding: 40px 12px 20px;
+        gap: 25px;
+    }
+
+    .profile-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .profile-page-heading h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .profile-page-heading p {
+        font-size: 14px;
+    }
+
+    .admin-profile-page .admin-profile-card {
+        border-radius: 20px;
+    }
+
+    .admin-profile-page .admin-profile-cover {
+        height: 185px;
+    }
+
+    .profile-cover-brand {
+        top: 20px;
+        left: 16px;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+    }
+
+    .profile-cover-label {
+        top: 20px;
+        right: 12px;
+        padding: 7px 10px;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .profile-cover-text {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .admin-profile-page .admin-profile-content {
+        padding: 0 16px 28px;
+    }
+
+    .profile-image-wrapper {
+        width: 125px;
+        height: 125px;
+        margin-top: -62px;
+    }
+
+    .profile-verified {
+        width: 29px;
+        height: 29px;
+        font-size: 11px;
+    }
+
+    .admin-profile-page .profile-identity h1 {
+        font-size: 25px;
+    }
+
+    .admin-profile-page .admin-profile-role {
+        font-size: 13px;
+    }
+
+    .profile-highlights {
+        gap: 8px;
+        margin-top: 28px;
+    }
+
+    .profile-highlights > div {
+        padding: 18px 5px;
+        border-radius: 12px;
+    }
+
+    .profile-highlights i {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .profile-highlights h3 {
+        font-size: 13px;
+    }
+
+    .profile-highlights p {
+        font-size: 10px;
+    }
+
+    .admin-profile-page .admin-profile-about {
+        padding: 20px;
+        margin-top: 25px;
+    }
+
+    .admin-profile-page .admin-profile-about h2,
+    .profile-information h2,
+    .profile-skills h2 {
+        font-size: 19px;
+    }
+
+    .admin-profile-page .admin-profile-about p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .admin-profile-page .admin-profile-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .admin-profile-page .profile-detail-item {
+        min-height: 85px;
+    }
+
+    .profile-information,
+    .profile-skills {
+        margin-top: 28px;
+    }
+
+    .profile-skill-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .profile-skill-list > span {
+        min-height: 95px;
+        padding: 18px 10px;
+        font-size: 13px;
+    }
+
+    .profile-skill-list i {
+        font-size: 25px;
+    }
+
+    .profile-quote {
+        margin-top: 28px;
+        padding: 25px 18px;
+    }
+
+    .profile-quote p {
+        font-size: 17px;
+    }
+
+    .admin-profile-page .admin-profile-social {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-profile-page .admin-profile-social a {
+        width: 100%;
+    }
+
+    .profile-card-footer {
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px 15px;
+        gap: 10px;
+    }
+
+    .profile-copyright {
+        font-size: 11px;
+    }
+}
+
+/* Very Small Mobile Screens */
+
+@media (max-width: 360px) {
+
+    .profile-cover-label {
+        display: none;
+    }
+
+    .profile-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-profile-page *,
+    .admin-profile-page *::before,
+    .admin-profile-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
