@@ -1,5 +1,5 @@
 
-// Initialize Smart Navbar
+ // Initialize Smart Navbar
 async function initializeNavbar() {
 
     const navbar = document.querySelector(".navbar");
@@ -33,11 +33,9 @@ async function initializeNavbar() {
     try {
 
         const response = await fetch("/api/profile", {
-
             headers: {
                 Authorization: `Bearer ${token}`
             }
-
         });
 
         if (response.status === 401 || response.status === 403) {
@@ -82,9 +80,23 @@ async function initializeNavbar() {
             dashboardLink.textContent = "Dashboard";
 
             actions.appendChild(dashboardLink);
+
+        } else {
+
+            // Admin Profile Link for Normal Users
+            const adminProfileLink =
+                document.createElement("a");
+
+            adminProfileLink.href = "admin-profile.html";
+
+            adminProfileLink.className = "nav-profile-btn";
+
+            adminProfileLink.textContent = "👨‍💻 Admin Profile";
+
+            actions.appendChild(adminProfileLink);
         }
 
-        // Profile Link
+        // My Profile Link
         const profileLink = document.createElement("a");
 
         profileLink.href = "profile.html";
